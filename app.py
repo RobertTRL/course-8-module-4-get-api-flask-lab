@@ -31,7 +31,7 @@ def get_products():
 
 @app.route("/products/<int:id>")
 def get_product_by_id(id):
-    p = [p for p in products if p["id"] == id]
+    p = next((p for p in products if p["id"] == id), None)
 
     if p:
         return jsonify(p), 200
