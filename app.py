@@ -31,7 +31,12 @@ def get_products():
 
 @app.route("/products/<int:id>")
 def get_product_by_id(id):
-    pass  # TODO: Return product by ID or 404
+    p = [p for p in products if p["id"] == id]
+
+    if p:
+        return jsonify(p), 200
+    
+    return jsonify("Item not found"), 404
 
 if __name__ == "__main__":
     app.run(debug=True)
