@@ -19,7 +19,13 @@ def home():
 
 @app.route("/products")
 def get_products():
-    pass  # TODO: Return all products or filter by ?category=
+    category = request.args.get("category")
+
+    if category:
+        filtered = [p for p in products if p["category"] == category]
+        return jsonify(filtered), 200
+    
+    return jsonify(products), 200
 
 # TODO: Implement GET /products/<id> route that returns a specific product by ID or 404
 
