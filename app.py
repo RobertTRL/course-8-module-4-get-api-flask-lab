@@ -13,7 +13,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Welcome to my website!"
+    return jsonify({"message":"welcome"}), 200
 
 # TODO: Implement GET /products route that returns all products or filters by category
 
